@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <StartupObject>TopicShelf.Program</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>По полочкам</AssemblyTitle>
+    <Description>Файлы из папок на компьютере — в темы группы Telegram</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\*.ico" />
+    <Resource Include="Assets\*.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Библиотека Telegram. Как её получить, написано в native\README.md. -->
+    <Content Include="..\..\native\win-x64\tdjson.dll" Link="tdjson.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\native\win-x64\tdjson.dll')" />
+    <InternalsVisibleTo Include="TopicShelf.Tests" />
+    <InternalsVisibleTo Include="TopicShelf.Demo" />
+  </ItemGroup>
+
+</Project>

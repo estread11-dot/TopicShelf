@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/TopicShelf/TopicShelf.csproj" />
+  <Project Path="tests/TopicShelf.Demo/TopicShelf.Demo.csproj" />
+  <Project Path="tests/TopicShelf.Tests/TopicShelf.Tests.csproj" />
+</Solution>

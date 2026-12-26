@@ -1,0 +1,180 @@
+<UserControl x:Class="TopicShelf.Ui.SetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:TopicShelf.Ui" Background="{DynamicResource Back}">
+    <UserControl.Resources>
+        <Style x:Key="Bar" TargetType="Border">
+            <Setter Property="Height" Value="3" />
+            <Setter Property="CornerRadius" Value="1.5" />
+            <Setter Property="Margin" Value="3,0" />
+        </Style>
+        <Style x:Key="Step" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="LineHeight" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="Next" TargetType="Button" BasedOn="{StaticResource MainButton}">
+            <Setter Property="Margin" Value="0,30,0,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="IsEnabled" Value="{Binding IsFree}" />
+            <Setter Property="FontSize" Value="14.5" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <ui:Backdrop Paper="{Binding Paper}" />
+        <ScrollViewer>
+            <Border CornerRadius="16" Background="{DynamicResource Back}" Padding="46,30,46,36" Margin="20,28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Width="420">
+                    <Image Source="{StaticResource Logo}" Width="84" Height="84" />
+                    <TextBlock Style="{StaticResource Body}" FontSize="24" LineHeight="32" FontWeight="SemiBold" Text="По полочкам" TextAlignment="Center" Margin="0,12,0,0" />
+                    <TextBlock Style="{StaticResource Quiet}" Text="{Binding Heading}" TextAlignment="Center" />
+                    <UniformGrid Rows="1" Margin="90,14,90,28">
+                        <Border Style="{StaticResource Bar}" x:Name="Bar1" />
+                        <Border Style="{StaticResource Bar}" x:Name="Bar2" />
+                        <Border Style="{StaticResource Bar}" x:Name="Bar3" />
+                    </UniformGrid>
+
+                    <!-- Соединение -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Loading}">
+                        <ProgressBar IsIndeterminate="True" Margin="0,0,0,18" />
+                        <TextBlock Style="{StaticResource Quiet}" TextAlignment="Center" Text="Обычно это занимает несколько секунд. Если долго ничего не происходит, проверьте интернет. Если Telegram у вас работает только через VPN, включите VPN." />
+                        <Button Style="{StaticResource LinkButton}" Content="Ввести ключи заново" Command="{Binding ChangeKeysCommand}" HorizontalAlignment="Center" Margin="0,18,0,0" />
+                    </StackPanel>
+
+                    <!-- Ключи -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Keys}">
+                        <TextBlock Style="{StaticResource Step}" Text="Ключи Telegram" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0">
+                            Это <Run Text="api_id" FontWeight="SemiBold" /> и <Run Text="api_hash" FontWeight="SemiBold" />, которые Telegram выдал вам на сайте my.telegram.org в разделе «API development tools».
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="Это как пин-код от карты: вводите их только здесь и никому не показывайте. Набрать нужно один раз, программа запомнит их в зашифрованном виде." />
+                        <TextBox x:Name="IdBox" Margin="0,24,0,0" ui:Look.Label="api_id" ui:Look.Hint="Несколько цифр" MaxLength="12" Text="{Binding ApiId, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox x:Name="HashBox" Margin="0,18,0,0" ui:Look.Label="api_hash" ui:Look.Hint="Цифры и буквы" FontFamily="Consolas, Courier New" TextChanged="OnHashChanged">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding UseKeysCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="{Binding HashCount}" />
+                        <Button Style="{StaticResource Next}" Content="Дальше" Command="{Binding UseKeysCommand}" />
+                        <Button Style="{StaticResource LinkButton}" Content="Ключей ещё нет? Открыть сайт" Command="{Binding OpenKeysSiteCommand}" HorizontalAlignment="Center" Margin="0,18,0,0" />
+                    </StackPanel>
+
+                    <!-- Номер -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Phone}">
+                        <TextBlock Style="{StaticResource Step}" Text="Ваш номер телефона" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="Тот, на который зарегистрирован Telegram. Программа войдёт в ваш аккаунт как ещё одно устройство, и файлы будут приходить в группу от вашего имени." />
+                        <TextBox Margin="0,24,0,0" ui:Look.Label="Номер с кодом страны" FontSize="19" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SendPhoneCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Style="{StaticResource Next}" Content="Получить код" Command="{Binding SendPhoneCommand}" />
+                        <Button Style="{StaticResource LinkButton}" Content="Изменить ключи" Command="{Binding ChangeKeysCommand}" HorizontalAlignment="Center" Margin="0,18,0,0" />
+                    </StackPanel>
+
+                    <!-- Код -->
+                    <StackPanel x:Name="CodePanel">
+                        <TextBlock Style="{StaticResource Step}" Text="Введите код" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="{Binding CodeHint}" />
+                        <TextBox Margin="0,24,0,0" ui:Look.Label="Код" FontSize="22" Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SendCodeCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="Никому не сообщайте этот код, даже поддержке." />
+                        <Button Style="{StaticResource Next}" Content="Войти" Command="{Binding SendCodeCommand}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+                            <Button Style="{StaticResource LinkButton}" Content="Прислать ещё раз" Command="{Binding ResendCommand}" Margin="0,0,26,0" />
+                            <Button Style="{StaticResource LinkButton}" Content="Другой номер" Command="{Binding OtherNumberCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Почта -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Email}">
+                        <TextBlock Style="{StaticResource Step}" Text="Почта для входа" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="Telegram просит указать адрес почты, на который он будет присылать коды." />
+                        <TextBox Margin="0,24,0,0" ui:Look.Label="Адрес почты" Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SendEmailCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Style="{StaticResource Next}" Content="Дальше" Command="{Binding SendEmailCommand}" />
+                    </StackPanel>
+
+                    <!-- Облачный пароль -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Password}">
+                        <TextBlock Style="{StaticResource Step}" Text="Облачный пароль" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="Это пароль, который вы сами придумали в настройках Telegram. Программа его не запоминает." />
+                        <PasswordBox x:Name="PasswordBox" Margin="0,24,0,0" ui:Look.Label="Пароль" KeyDown="OnPasswordKey" />
+                        <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="{Binding PasswordHint}" Visibility="{Binding PasswordHint, Converter={StaticResource Visible}}" />
+                        <Button Style="{StaticResource Next}" Content="Войти" Click="OnPasswordClick" />
+                        <Button Style="{StaticResource LinkButton}" Content="Другой номер" Command="{Binding OtherNumberCommand}" HorizontalAlignment="Center" Margin="0,18,0,0" />
+                    </StackPanel>
+
+                    <!-- Нужно официальное приложение -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=OfficialApp}">
+                        <TextBlock Style="{StaticResource Step}" Text="Нужно приложение Telegram" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="{Binding OfficialAppText}" />
+                        <Button Style="{StaticResource Next}" Content="Войти с другим номером" Command="{Binding OtherNumberCommand}" />
+                    </StackPanel>
+
+                    <!-- Группа -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Group}">
+                        <TextBlock Style="{StaticResource Step}" Text="В какую группу загружать?" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,20" Text="Потом можно добавить и другие: свои и чужие, где вам разрешено отправлять файлы." />
+                        <ui:GroupPickerView DataContext="{Binding Picker}" />
+                    </StackPanel>
+
+                    <!-- Категории -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Categories}">
+                        <TextBlock Style="{StaticResource Step}" Text="{Binding GroupTitle, StringFormat=Категории группы «{0}»}" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="Например: Коты, Собаки, Лисы. Каждая категория получит свою папку на компьютере. Добавить новые можно в любой момент." />
+                        <DockPanel Margin="0,22,0,0">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Добавить" Command="{Binding AddCategoryCommand}" IsEnabled="{Binding IsFree}" Margin="10,0,0,0" VerticalAlignment="Bottom" />
+                            <TextBox ui:Look.Label="Название категории" MaxLength="128" Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding AddCategoryCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding Categories}" Margin="0,16,0,0" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="15" Background="{DynamicResource Over}" Padding="12,5,13,6" Margin="0,0,8,8">
+                                        <TextBlock Text="{Binding}" MaxWidth="360" TextTrimming="CharacterEllipsis" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Style="{StaticResource Next}" Content="Дальше" Command="{Binding FinishCategoriesCommand}" Margin="0,18,0,0" />
+                    </StackPanel>
+
+                    <!-- Готово -->
+                    <StackPanel Visibility="{Binding Step, Converter={StaticResource Visible}, ConverterParameter=Done}">
+                        <TextBlock Style="{StaticResource Step}" Text="Можно складывать файлы" />
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0">
+                            Группа «<Run Text="{Binding GroupTitle, Mode=OneWay}" FontWeight="SemiBold" />» подключена. Её папки лежат здесь:
+                        </TextBlock>
+                        <Button Style="{StaticResource LinkButton}" Content="{Binding Root}" ToolTip="{Binding Root}" Command="{Binding OpenFolderCommand}" Margin="0,8,0,0" FontWeight="SemiBold" />
+                        <Border CornerRadius="8" Background="{DynamicResource WarnSoft}" Padding="14,11" Margin="0,18,0,0">
+                            <TextBlock Style="{StaticResource Body}" Foreground="{DynamicResource WarnText}">
+                                Всё, что вы положите в папку категории, программа загрузит в Telegram и <Run FontWeight="SemiBold" Text="сотрёт с компьютера, минуя Корзину" />. Файл стирается только после того, как Telegram подтвердил, что он в группе.
+                            </TextBlock>
+                        </Border>
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,14,0,0" Text="Начните с пары неважных файлов и посмотрите, как они появятся в группе." />
+                        <Button Style="{StaticResource Next}" Content="Начать" Command="{Binding FinishCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource Body}" Foreground="{DynamicResource RedText}" TextAlignment="Center" Margin="0,16,0,0" Text="{Binding Error}" Visibility="{Binding Error, Converter={StaticResource Visible}}" />
+                    <ProgressBar IsIndeterminate="True" Margin="0,18,0,0" Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" />
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

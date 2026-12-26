@@ -1,0 +1,35 @@
+<Window x:Class="TopicShelf.Ui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:TopicShelf.Ui"
+        Title="По полочкам" Width="1120" Height="760" MinWidth="780" MinHeight="520"
+        WindowStartupLocation="CenterScreen" Icon="/TopicShelf;component/Assets/app.ico"
+        Background="{DynamicResource Back}" Foreground="{DynamicResource Ink}"
+        FontFamily="{StaticResource Letters}" FontSize="14"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/TopicShelf;component/Ui/Boxes.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate DataType="{x:Type ui:SetupModel}">
+                <ui:SetupView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type ui:ShellModel}">
+                <ui:ShellView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <ContentControl x:Name="Screen" Content="{Binding Screen}" Focusable="False" />
+        <Grid x:Name="Veil" Background="#73000000" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" MouseDown="OnVeilClick">
+            <Border x:Name="Box" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" CornerRadius="10" Background="{DynamicResource Box}">
+                <ScrollViewer>
+                    <ContentControl Content="{Binding Dialog}" Focusable="False" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

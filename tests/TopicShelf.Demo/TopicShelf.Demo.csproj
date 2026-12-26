@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>..\..\src\TopicShelf\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\src\TopicShelf\Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <ProjectReference Include="..\..\src\TopicShelf\TopicShelf.csproj" />
+  </ItemGroup>
+
+</Project>

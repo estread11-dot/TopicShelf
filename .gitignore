@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Готовая программа и установщик
+/build/
+
+# Библиотека Telegram, см. native/README.md
+/native/win-x64/

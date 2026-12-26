@@ -1,0 +1,96 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Значок программы, родня значку «Рабочей камеры»: голубое небо, графитовая папка, золотое кольцо, красная точка. -->
+    <Geometry x:Key="LogoFolder">M46,94 a20,20 0 0 1 20,-20 h34 a20,20 0 0 1 14.6,6.3 l8.2,8.7 h67.2 a20,20 0 0 1 20,20 v66 a22,22 0 0 1 -22,22 h-120 a22,22 0 0 1 -22,-22 z</Geometry>
+
+    <LinearGradientBrush x:Key="LogoSky" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#7FD9FF" Offset="0" />
+        <GradientStop Color="#41B9F5" Offset="0.5" />
+        <GradientStop Color="#229ED9" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="LogoShine" MappingMode="Absolute" Center="60,42" GradientOrigin="60,42" RadiusX="150" RadiusY="150">
+        <GradientStop Color="#4DFFFFFF" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="LogoGraphite" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#4F565E" Offset="0" />
+        <GradientStop Color="#2C3035" Offset="0.45" />
+        <GradientStop Color="#191B1E" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LogoGold" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFE07A" Offset="0" />
+        <GradientStop Color="#FFA51F" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="LogoLens" Center="0.35,0.35" GradientOrigin="0.35,0.35" RadiusX="0.95" RadiusY="0.95">
+        <GradientStop Color="#BFEAFF" Offset="0" />
+        <GradientStop Color="#5CC4F7" Offset="0.4" />
+        <GradientStop Color="#1787CF" Offset="1" />
+    </RadialGradientBrush>
+
+    <DrawingImage x:Key="Logo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource LogoSky}">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,256,256" RadiusX="58" RadiusY="58" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource LogoShine}">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,256,256" RadiusX="58" RadiusY="58" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <DrawingGroup>
+                    <DrawingGroup.Transform>
+                        <TranslateTransform Y="9" />
+                    </DrawingGroup.Transform>
+                    <GeometryDrawing Brush="#4D0A5E8F" Geometry="{StaticResource LogoFolder}" />
+                </DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource LogoGraphite}" Geometry="{StaticResource LogoFolder}" />
+                <GeometryDrawing Brush="#0D0E10">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="128,144" RadiusX="42" RadiusY="42" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource LogoLens}">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource LogoGold}" Thickness="6.5" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="128,144" RadiusX="34" RadiusY="34" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M128,160 V130 M115,142 L128,129 L141,142">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="White" Thickness="8.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#FF3B30">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="189,110" RadiusX="8" RadiusY="8" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Для мелких размеров: без кольца и точки, зато папка крупнее, а стрелка читается. -->
+    <DrawingImage x:Key="LogoSmall">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource LogoSky}">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,256,256" RadiusX="56" RadiusY="56" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource LogoGraphite}" Geometry="M30,80 a24,24 0 0 1 24,-24 h44 a24,24 0 0 1 17,7 l13,13 h74 a24,24 0 0 1 24,24 v78 a26,26 0 0 1 -26,26 h-144 a26,26 0 0 1 -26,-26 z" />
+                <GeometryDrawing Geometry="M128,178 V112 M98,140 L128,110 L158,140">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource LogoGold}" Thickness="24" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

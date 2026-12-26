@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Тёмная тема: графит, без синевы. Набор цветов тот же, что в Light.xaml. -->
+    <SolidColorBrush x:Key="Back" Color="#1F2224" />
+    <SolidColorBrush x:Key="Box" Color="#282B2E" />
+    <SolidColorBrush x:Key="Accent" Color="#3D9FDB" />
+    <SolidColorBrush x:Key="AccentOver" Color="#4BABE5" />
+    <SolidColorBrush x:Key="AccentPressed" Color="#338FC9" />
+    <SolidColorBrush x:Key="Active" Color="#3583B5" />
+    <SolidColorBrush x:Key="ActiveSub" Color="#D6EAF7" />
+    <SolidColorBrush x:Key="Link" Color="#64BEF3" />
+    <SolidColorBrush x:Key="Ink" Color="#F1F3F4" />
+    <SolidColorBrush x:Key="Sub" Color="#98A1A7" />
+    <SolidColorBrush x:Key="Over" Color="#2B2F32" />
+    <SolidColorBrush x:Key="Pressed" Color="#363A3E" />
+    <SolidColorBrush x:Key="Line" Color="#141618" />
+    <SolidColorBrush x:Key="Muted" Color="#6D757B" />
+    <SolidColorBrush x:Key="Icon" Color="#929BA1" />
+    <SolidColorBrush x:Key="FieldLine" Color="#454A4F" />
+    <SolidColorBrush x:Key="SwitchOff" Color="#5A6166" />
+    <SolidColorBrush x:Key="CheckLine" Color="#6D757B" />
+    <SolidColorBrush x:Key="Track" Color="#363B3F" />
+    <SolidColorBrush x:Key="Red" Color="#E05A52" />
+    <SolidColorBrush x:Key="RedText" Color="#FF8D85" />
+    <SolidColorBrush x:Key="RedOver" Color="#3B2C2B" />
+    <SolidColorBrush x:Key="RedPressed" Color="#483230" />
+    <SolidColorBrush x:Key="Green" Color="#4CC27E" />
+    <SolidColorBrush x:Key="WarnSoft" Color="#3B3324" />
+    <SolidColorBrush x:Key="WarnText" Color="#F2CD7F" />
+    <SolidColorBrush x:Key="BubbleOut" Color="#31505F" />
+    <SolidColorBrush x:Key="BubbleIn" Color="#2D3236" />
+    <SolidColorBrush x:Key="BubbleSub" Color="#93C9E6" />
+    <SolidColorBrush x:Key="NoticeTitle" Color="#F6A661" />
+    <SolidColorBrush x:Key="Service" Color="#99111315" />
+    <SolidColorBrush x:Key="ServiceOver" Color="#B31B1E21" />
+    <SolidColorBrush x:Key="ServicePressed" Color="#CC1B1E21" />
+    <SolidColorBrush x:Key="Thumb" Color="#59FFFFFF" />
+    <SolidColorBrush x:Key="ThumbOver" Color="#8CFFFFFF" />
+    <SolidColorBrush x:Key="DropBack" Color="#F2282B2E" />
+    <SolidColorBrush x:Key="TipLine" Color="#40454A" />
+    <SolidColorBrush x:Key="BarDone" Color="#3D9FDB" />
+    <SolidColorBrush x:Key="BarNow" Color="#2D6283" />
+    <SolidColorBrush x:Key="BarAhead" Color="#3A3F43" />
+</ResourceDictionary>

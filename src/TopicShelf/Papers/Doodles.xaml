@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Собственный узор программы: плитка 300 на 300, рисунки по теме. Его видно до входа в Telegram и тогда, когда обои Telegram недоступны. -->
+    <GeometryGroup x:Key="Doodles">
+        <!-- папка -->
+        <PathGeometry Figures="M22,34 a5,5 0 0 1 5,-5 h11 l5,6 h18 a5,5 0 0 1 5,5 v19 a5,5 0 0 1 -5,5 h-34 a5,5 0 0 1 -5,-5 z M22,42 h44">
+            <PathGeometry.Transform><RotateTransform Angle="-10" CenterX="44" CenterY="46" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- лапа -->
+        <PathGeometry Figures="M128,56 c6,-7 14,-7 20,0 c5,6 1,13 -5,12 c-4,-1 -6,-1 -10,0 c-6,1 -10,-6 -5,-12 z M124,46 a4,5 0 1 1 0.1,0 z M133,38 a4,5 0 1 1 0.1,0 z M144,38 a4,5 0 1 1 0.1,0 z M153,46 a4,5 0 1 1 0.1,0 z">
+            <PathGeometry.Transform><RotateTransform Angle="14" CenterX="138" CenterY="50" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- видео -->
+        <PathGeometry Figures="M214,30 h30 a6,6 0 0 1 6,6 v18 a6,6 0 0 1 -6,6 h-30 a6,6 0 0 1 -6,-6 v-18 a6,6 0 0 1 6,-6 z M225,38 l11,7 l-11,7 z">
+            <PathGeometry.Transform><RotateTransform Angle="8" CenterX="229" CenterY="45" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- звезда -->
+        <PathGeometry Figures="M92,104 l4.6,9.4 l10.4,1.5 l-7.5,7.3 l1.8,10.3 l-9.3,-4.9 l-9.3,4.9 l1.8,-10.3 l-7.5,-7.3 l10.4,-1.5 z" />
+        <!-- картинка -->
+        <PathGeometry Figures="M168,100 h34 a5,5 0 0 1 5,5 v24 a5,5 0 0 1 -5,5 h-34 a5,5 0 0 1 -5,-5 v-24 a5,5 0 0 1 5,-5 z M163,128 l12,-11 l9,8 l7,-6 l16,13 M194,107 a3.4,3.4 0 1 1 0.1,0 z">
+            <PathGeometry.Transform><RotateTransform Angle="-12" CenterX="185" CenterY="117" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- облако -->
+        <PathGeometry Figures="M250,122 a9,9 0 0 1 2,-17.8 a13,13 0 0 1 24.6,3 a7.6,7.6 0 0 1 0.4,14.8 z" />
+        <!-- лист -->
+        <PathGeometry Figures="M26,136 c0,-14 10,-24 28,-24 c1,18 -8,30 -22,30 c-3,0 -6,-2 -6,-6 z M22,148 c6,-12 14,-20 24,-27" />
+        <!-- нота -->
+        <PathGeometry Figures="M118,180 v-24 l18,-5 v24 M118,180 a6,5 0 1 1 -0.1,-0.4 M136,175 a6,5 0 1 1 -0.1,-0.4" />
+        <!-- камера -->
+        <PathGeometry Figures="M222,172 h7 l4,-6 h14 l4,6 h7 a5,5 0 0 1 5,5 v19 a5,5 0 0 1 -5,5 h-36 a5,5 0 0 1 -5,-5 v-19 a5,5 0 0 1 5,-5 z M240,178 a8,8 0 1 1 -0.1,0 z">
+            <PathGeometry.Transform><RotateTransform Angle="10" CenterX="240" CenterY="184" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- лиса -->
+        <PathGeometry Figures="M28,190 l12,9 h16 l12,-9 l-2,22 c-1,9 -10,15 -18,20 c-8,-5 -17,-11 -18,-20 z M41,212 h0.1 M55,212 h0.1 M45,221 l3,2.4 l3,-2.4" />
+        <!-- полки -->
+        <PathGeometry Figures="M150,216 h44 M150,238 h44 M154,216 v-12 h7 v12 M165,216 v-16 h6 v16 M176,216 l5,-14 l6,2 l-5,13 M157,238 v-13 h9 v13 M172,238 v-10 h14 v10">
+            <PathGeometry.Transform><RotateTransform Angle="-6" CenterX="172" CenterY="220" /></PathGeometry.Transform>
+        </PathGeometry>
+        <!-- сердце -->
+        <PathGeometry Figures="M104,262 c-14,-9 -14,-22 -5,-22 c4,0 5,4 5,5 c0,-1 1,-5 5,-5 c9,0 9,13 -5,22 z" />
+        <!-- ёлка -->
+        <PathGeometry Figures="M240,236 l12,17 h-6 l10,14 h-32 l10,-14 h-6 z M240,267 v8" />
+        <!-- солнце -->
+        <PathGeometry Figures="M44,268 a8,8 0 1 1 0.1,0 z M44,248 v-5 M44,280 v-5 M60,262 h5 M23,262 h5 M55.5,250.5 l3.4,-3.4 M29,277 l3.4,-3.4 M55.5,273.5 l3.4,3.4 M29,247 l3.4,3.4" />
+        <!-- точки -->
+        <PathGeometry Figures="M92,30 h0.1 M184,60 h0.1 M280,58 h0.1 M128,98 h0.1 M228,142 h0.1 M78,170 h0.1 M188,166 h0.1 M284,206 h0.1 M98,212 h0.1 M150,276 h0.1 M284,284 h0.1 M8,88 h0.1 M8,238 h0.1" />
+    </GeometryGroup>
+</ResourceDictionary>
